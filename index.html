@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VectorVault — RAG Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo" onclick="showPage('marketing')">
+    <div class="nav-logo-icon">V²</div>
+    <span class="nav-logo-text">Vector<span>Vault</span></span>
+  </a>
+  <ul class="nav-links" id="marketingNavLinks">
+    <li><a href="#" onclick="navScrollTo('features')">Features</a></li>
+    <li><a href="#" onclick="navScrollTo('pipeline')">Pipeline</a></li>
+    <li><a href="#" onclick="navScrollTo('pricing')">Pricing</a></li>
+    <li><a href="#" onclick="openDocsPage()">Docs</a></li>
+  </ul>
+  <div class="nav-actions" id="marketingNavActions">
+    <button class="btn btn-ghost" onclick="showPage('login')">Sign in</button>
+    <button class="btn btn-primary" onclick="showPage('signup')">Start free →</button>
+  </div>
+</nav>
+
+<!-- ===== MARKETING PAGE ===== -->
+<div class="page active" id="page-marketing">
+  <div class="marketing">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-orb1"></div>
+      <div class="hero-orb2"></div>
+      <div class="hero-badge">🚀 Now with GPT-4o embeddings support</div>
+      <h1>The RAG infrastructure<br><span class="grad">built for scale</span></h1>
+      <p>Upload datasets, generate embeddings, store vectors, and build AI-powered apps — all from one unified platform.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" style="font-size:16px;padding:12px 28px;" onclick="showPage('signup')">Get started free →</button>
+        <button class="btn btn-outline" style="font-size:16px;padding:12px 28px;" onclick="showPage('dashboard')">View dashboard demo</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">2B+</div><div class="label">Vectors stored</div></div>
+        <div class="hero-stat"><div class="num">99.99%</div><div class="label">Uptime SLA</div></div>
+        <div class="hero-stat"><div class="num">&lt;20ms</div><div class="label">Query latency</div></div>
+        <div class="hero-stat"><div class="num">40K+</div><div class="label">Developers</div></div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="section-tag">Features</div>
+      <h2>Everything you need for<br>production RAG</h2>
+      <p class="sub">From ingestion to retrieval, VectorVault handles the full pipeline so you can focus on building.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(124,92,255,0.15);">🗄️</div>
+          <h3>Vector Storage</h3>
+          <p>Highly optimized vector database with ANN indexing. Store billions of embeddings with sub-20ms query performance at any scale.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(0,229,255,0.1);">⚡</div>
+          <h3>Auto Embeddings</h3>
+          <p>Connect any model — OpenAI, Cohere, Anthropic, or custom. Automatic chunking, preprocessing, and batching handled for you.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,217,160,0.1);">🔍</div>
+          <h3>Semantic Search</h3>
+          <p>Hybrid search combining dense vector retrieval with BM25 sparse search. Configurable reranking and metadata filtering.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,158,11,0.1);">🔌</div>
+          <h3>REST & SDK APIs</h3>
+          <p>Fully typed TypeScript and Python SDKs. GraphQL and REST APIs with streaming support, webhooks, and real-time sync.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(255,77,106,0.1);">🛡️</div>
+          <h3>Enterprise Security</h3>
+          <p>SOC2 Type II, GDPR compliant. Row-level security, audit logs, SSO, and encryption at rest and in transit.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(124,92,255,0.15);">📊</div>
+          <h3>Analytics & Observability</h3>
+          <p>Query analytics, latency histograms, and cost tracking. Integrated with Datadog, Grafana, and OpenTelemetry.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="pipeline-section" id="pipeline">
+      <div class="section-tag" style="text-align:center;">RAG Pipeline</div>
+      <h2 style="font-family:var(--display);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:0.5rem;">From data to answers in minutes</h2>
+      <p style="color:var(--text2);max-width:480px;margin:0 auto;">VectorVault orchestrates every step of the RAG pipeline out of the box.</p>
+      <div class="pipeline-wrap">
+        <div class="pipeline-steps">
+          <div class="pipeline-step">
+            <div class="p-icon">📄</div>
+            <h4>Ingest</h4>
+            <p>PDF, CSV, URLs, APIs</p>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step">
+            <div class="p-icon">✂️</div>
+            <h4>Chunk</h4>
+            <p>Smart splitting</p>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step">
+            <div class="p-icon">🧠</div>
+            <h4>Embed</h4>
+            <p>Any model</p>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step">
+            <div class="p-icon">🗃️</div>
+            <h4>Index</h4>
+            <p>HNSW + BM25</p>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step">
+            <div class="p-icon">⚡</div>
+            <h4>Query</h4>
+            <p>Sub-20ms</p>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step" style="border-color:var(--primary-border);background:var(--primary-dim);">
+            <div class="p-icon">🎯</div>
+            <h4>Answer</h4>
+            <p>Grounded LLM</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="section-tag">Pricing</div>
+      <h2>Simple, transparent pricing</h2>
+      <p class="sub">Start for free. Scale as you grow. No hidden fees.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-name">Starter</div>
+          <div class="pricing-price">$0 <span>/ month</span></div>
+          <div class="pricing-desc">Perfect for hobby projects</div>
+          <ul class="pricing-features">
+            <li>100K vectors</li>
+            <li>1GB storage</li>
+            <li>10K queries/month</li>
+            <li>Community support</li>
+            <li>REST API access</li>
+          </ul>
+          <button class="btn btn-outline" style="width:100%" onclick="showPage('signup')">Get started</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-name">Pro</div>
+          <div class="pricing-price">$49 <span>/ month</span></div>
+          <div class="pricing-desc">For growing teams & products</div>
+          <ul class="pricing-features">
+            <li>10M vectors</li>
+            <li>50GB storage</li>
+            <li>1M queries/month</li>
+            <li>Priority support</li>
+            <li>Webhooks + streaming</li>
+            <li>Advanced analytics</li>
+          </ul>
+          <button class="btn btn-primary" style="width:100%" onclick="showPage('signup')">Start free trial →</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-name">Enterprise</div>
+          <div class="pricing-price">Custom</div>
+          <div class="pricing-desc">For large-scale deployments</div>
+          <ul class="pricing-features">
+            <li>Unlimited vectors</li>
+            <li>Custom storage</li>
+            <li>Unlimited queries</li>
+            <li>Dedicated support</li>
+            <li>SSO + SAML</li>
+            <li>SLA guarantees</li>
+          </ul>
+          <button class="btn btn-outline" style="width:100%">Contact sales</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="font-family:var(--display);font-size:20px;font-weight:800;">Vector<span style="color:var(--primary)">Vault</span></div>
+          <p>The RAG infrastructure platform built for developers who ship production AI applications.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#">Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <ul class="footer-links">
+            <li><a href="#">Docs</a></li>
+            <li><a href="#">API Reference</a></li>
+            <li><a href="#">SDKs</a></li>
+            <li><a href="#">Status</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 VectorVault, Inc. All rights reserved.</p>
+        <div class="footer-links-row">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div class="page" id="page-login">
+  <div class="auth-layout">
+    <div class="auth-left">
+      <div class="auth-left-orb"></div>
+      <div style="position:relative;width:100%;max-width:380px;">
+        <div class="auth-logo">Vector<span>Vault</span></div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">⚡</div>
+          <div class="auth-feature-text">
+            <h4>Sub-20ms query latency</h4>
+            <p>Our HNSW index delivers near-instant similarity search at any scale.</p>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🔐</div>
+          <div class="auth-feature-text">
+            <h4>Enterprise-grade security</h4>
+            <p>SOC2 Type II certified. End-to-end encryption and row-level security.</p>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🌐</div>
+          <div class="auth-feature-text">
+            <h4>Global edge network</h4>
+            <p>Deployed across 24 regions with automatic failover and geo-replication.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form-box">
+        <h2>Welcome back</h2>
+        <p>Sign in to your VectorVault account</p>
+        <div class="social-btns">
+          <button class="social-btn" onclick="toast('GitHub OAuth coming soon','info')">🐙 GitHub</button>
+          <button class="social-btn" onclick="toast('Google OAuth coming soon','info')">🔵 Google</button>
+        </div>
+        <div class="divider">or continue with email</div>
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <input type="email" class="form-input" placeholder="you@company.com" id="loginEmail">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="••••••••" id="loginPw">
+        </div>
+        <div style="text-align:right;margin-bottom:1.5rem;">
+          <a href="#" style="font-size:13px;color:var(--primary);text-decoration:none;">Forgot password?</a>
+        </div>
+        <div id="loginError" style="display:none;background:rgba(255,77,106,0.1);border:1px solid rgba(255,77,106,0.3);border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;color:var(--danger);margin-bottom:1rem;"></div>
+        <button class="btn btn-primary" style="width:100%;padding:12px;" onclick="handleLogin()">Sign in →</button>
+        <p class="form-hint">Don't have an account? <a href="#" onclick="showPage('signup')">Sign up free</a></p>
+        <p class="form-hint" style="margin-top:8px;"><a href="#" onclick="showPage('marketing')">← Back to home</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SIGNUP PAGE ===== -->
+<div class="page" id="page-signup">
+  <div class="auth-layout">
+    <div class="auth-left">
+      <div class="auth-left-orb"></div>
+      <div style="position:relative;width:100%;max-width:380px;">
+        <div class="auth-logo">Vector<span>Vault</span></div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem;">
+          <div style="font-size:13px;color:var(--text2);margin-bottom:1rem;">Trusted by teams at</div>
+          <div style="display:flex;gap:1.5rem;flex-wrap:wrap;opacity:0.7;">
+            <span style="font-family:var(--display);font-size:15px;font-weight:800;">Stripe</span>
+            <span style="font-family:var(--display);font-size:15px;font-weight:800;">Linear</span>
+            <span style="font-family:var(--display);font-size:15px;font-weight:800;">Vercel</span>
+            <span style="font-family:var(--display);font-size:15px;font-weight:800;">Notion</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2);">
+            <span style="color:var(--success)">✓</span> Free plan — no credit card required
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2);">
+            <span style="color:var(--success)">✓</span> 100K vectors and 10K queries/month free
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2);">
+            <span style="color:var(--success)">✓</span> Upgrade or cancel anytime
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form-box">
+        <h2>Create your account</h2>
+        <p>Start building in minutes. No credit card needed.</p>
+        <div class="social-btns">
+          <button class="social-btn" onclick="toast('GitHub OAuth coming soon','info')">🐙 GitHub</button>
+          <button class="social-btn" onclick="toast('Google OAuth coming soon','info')">🔵 Google</button>
+        </div>
+        <div class="divider">or continue with email</div>
+        <div id="signupError" style="display:none;background:rgba(255,77,106,0.1);border:1px solid rgba(255,77,106,0.3);border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;color:var(--danger);margin-bottom:1rem;"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First name</label>
+            <input class="form-input" id="signupFirst" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last name</label>
+            <input class="form-input" id="signupLast" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Work email</label>
+          <input type="email" class="form-input" id="signupEmail" placeholder="jane@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="signupPw" placeholder="At least 6 characters">
+        </div>
+        <button class="btn btn-primary" style="width:100%;padding:12px;margin-top:0.5rem;" onclick="handleSignup()">Create account →</button>
+        <p class="form-hint" style="margin-top:1rem;">By signing up, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+        <p class="form-hint" style="margin-top:8px;">Already have an account? <a href="#" onclick="showPage('login')">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">V²</div>
+        <span class="sidebar-logo-text">Vector<span>Vault</span></span>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <div class="sidebar-item active" onclick="switchDashTab('overview',this)"><span class="sidebar-icon">⬛</span> Overview</div>
+        <div class="sidebar-item" onclick="switchDashTab('datasets',this)"><span class="sidebar-icon">📂</span> Datasets <span class="sidebar-badge">12</span></div>
+        <div class="sidebar-item" onclick="switchDashTab('embeddings',this)"><span class="sidebar-icon">🧠</span> Embeddings</div>
+        <div class="sidebar-item" onclick="switchDashTab('search',this)"><span class="sidebar-icon">🔍</span> Vector Search</div>
+        <div class="sidebar-item" onclick="switchDashTab('playground',this)"><span class="sidebar-icon">⚙️</span> API Playground</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Insights</div>
+        <div class="sidebar-item" onclick="switchDashTab('analytics',this)"><span class="sidebar-icon">📈</span> Analytics</div>
+        <div class="sidebar-item" onclick="switchDashTab('settings',this)"><span class="sidebar-icon">⚙️</span> Settings</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">JD</div>
+          <div>
+            <div class="user-name">Jane Doe</div>
+            <div class="user-plan">Pro Plan</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <div class="topbar">
+        <div class="sidebar-toggle" onclick="toggleSidebar()">☰</div>
+        <div class="topbar-title" id="topbarTitle">Overview</div>
+        <div class="topbar-search">
+          <input type="text" placeholder="Search datasets, queries...">
+        </div>
+        <div class="topbar-actions">
+          <div class="notif-btn" onclick="toast('3 new notifications','info')">🔔</div>
+          <button class="btn btn-primary btn-sm" onclick="openDatasetModal()">+ Upload</button>
+          <button class="btn btn-ghost btn-sm" onclick="showPage('marketing')">← Exit</button>
+        </div>
+      </div>
+      <div class="dash-content">
+
+        <!-- OVERVIEW TAB -->
+        <div class="dash-tab active" id="tab-overview">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon" style="background:rgba(124,92,255,0.15);">⚡</div>
+                <span class="stat-badge up">↑ 12.4%</span>
+              </div>
+              <div class="stat-val">2.4M</div>
+              <div class="stat-label">Total Queries</div>
+              <div class="stat-sub">+287K from last month</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon" style="background:rgba(0,229,255,0.1);">📂</div>
+                <span class="stat-badge up">↑ 3</span>
+              </div>
+              <div class="stat-val">12</div>
+              <div class="stat-label">Active Datasets</div>
+              <div class="stat-sub">4.2GB total storage</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon" style="background:rgba(16,217,160,0.1);">🗃️</div>
+                <span class="stat-badge up">↑ 8.1%</span>
+              </div>
+              <div class="stat-val">847M</div>
+              <div class="stat-label">Vectors Stored</div>
+              <div class="stat-sub">84.7% of 1B capacity</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon" style="background:rgba(245,158,11,0.1);">⏱️</div>
+                <span class="stat-badge up">↓ 2ms</span>
+              </div>
+              <div class="stat-val">18ms</div>
+              <div class="stat-label">Avg Latency</div>
+              <div class="stat-sub">P99: 45ms</div>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">API Queries</div>
+                <div class="chart-tabs">
+                  <div class="chart-tab active" onclick="setChartTab(this,'7d')">7d</div>
+                  <div class="chart-tab" onclick="setChartTab(this,'30d')">30d</div>
+                  <div class="chart-tab" onclick="setChartTab(this,'90d')">90d</div>
+                </div>
+              </div>
+              <div class="chart-area"><canvas id="queriesChart"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><div class="chart-title">Recent Activity</div></div>
+              <div class="activity-list">
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--success)"></div>
+                  <div class="activity-info"><div class="act-name">Dataset uploaded</div><div class="act-detail">docs-v3.json · 2.1MB</div></div>
+                  <div class="activity-time">2m ago</div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--primary)"></div>
+                  <div class="activity-info"><div class="act-name">Embedding job complete</div><div class="act-detail">48,291 vectors · OpenAI</div></div>
+                  <div class="activity-time">8m ago</div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--warning)"></div>
+                  <div class="activity-info"><div class="act-name">API rate limit warning</div><div class="act-detail">Production key · 89% usage</div></div>
+                  <div class="activity-time">23m ago</div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--cyan)"></div>
+                  <div class="activity-info"><div class="act-name">New API key created</div><div class="act-detail">staging-key-v2</div></div>
+                  <div class="activity-time">1h ago</div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--success)"></div>
+                  <div class="activity-info"><div class="act-name">Dataset processed</div><div class="act-detail">products-catalog · 92K vectors</div></div>
+                  <div class="activity-time">2h ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DATASETS TAB -->
+        <div class="dash-tab" id="tab-datasets" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+            <div>
+              <h2 style="font-family:var(--display);font-size:1.4rem;font-weight:800;">Datasets</h2>
+              <p style="font-size:13px;color:var(--text3);margin-top:4px;" id="datasetsSubtitle">Loading...</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="toast('Filter coming soon','info')">Filter</button>
+              <button class="btn btn-primary btn-sm" onclick="openDatasetModal()">+ Create dataset</button>
+            </div>
+          </div>
+          <div id="datasetsEmptyState" style="display:none;text-align:center;padding:4rem 2rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);">
+            <div style="font-size:48px;margin-bottom:1rem;">📂</div>
+            <h3 style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">No datasets yet</h3>
+            <p style="color:var(--text3);font-size:14px;margin-bottom:1.5rem;">Create your first dataset to start building RAG pipelines.</p>
+            <button class="btn btn-primary" onclick="openDatasetModal()">+ Create your first dataset</button>
+          </div>
+          <div class="table-card" id="datasetsTableCard">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Size</th>
+                    <th>Vectors</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="datasetsTable">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMBEDDINGS TAB -->
+        <div class="dash-tab" id="tab-embeddings" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+            <div>
+              <h2 style="font-family:var(--display);font-size:1.4rem;font-weight:800;">Embedding Jobs</h2>
+              <p style="font-size:13px;color:var(--text3);margin-top:4px;">3 running · 9 complete</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openEmbeddingModal()">+ New job</button>
+          </div>
+          <div id="embeddingJobs"></div>
+        </div>
+
+        <!-- VECTOR SEARCH TAB -->
+        <div class="dash-tab" id="tab-search" style="display:none">
+          <div style="margin-bottom:1.25rem;">
+            <h2 style="font-family:var(--display);font-size:1.4rem;font-weight:800;">Vector Search</h2>
+            <p style="font-size:13px;color:var(--text3);margin-top:4px;">Semantic similarity search across your indexed datasets</p>
+          </div>
+          <div class="search-box">
+            <div class="search-input-row">
+              <input class="search-input" id="vectorSearchInput" placeholder="Ask anything... e.g. 'What is retrieval augmented generation?'" onkeydown="if(event.key==='Enter') runSearch()">
+              <button class="btn btn-primary" onclick="runSearch()">Search →</button>
+            </div>
+            <div class="search-filters">
+              <div class="filter-chip active" onclick="toggleFilter(this)">All datasets</div>
+              <div class="filter-chip" onclick="toggleFilter(this)">docs-v3</div>
+              <div class="filter-chip" onclick="toggleFilter(this)">products-catalog</div>
+              <div class="filter-chip" onclick="toggleFilter(this)">support-faq</div>
+              <div class="filter-chip">Top K: <strong style="margin-left:4px;">5</strong></div>
+            </div>
+          </div>
+          <div id="searchResults"></div>
+        </div>
+
+        <!-- API PLAYGROUND TAB -->
+        <div class="dash-tab" id="tab-playground" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+            <div>
+              <h2 style="font-family:var(--display);font-size:1.4rem;font-weight:800;">API Playground</h2>
+              <p style="font-size:13px;color:var(--text3);margin-top:4px;">Test queries and explore the VectorVault API</p>
+            </div>
+          </div>
+          <div class="playground-layout">
+            <div class="code-editor">
+              <div class="editor-header">
+                <div class="editor-dots">
+                  <div class="editor-dot" style="background:#FF5F57"></div>
+                  <div class="editor-dot" style="background:#FFBD2E"></div>
+                  <div class="editor-dot" style="background:#28CA41"></div>
+                </div>
+                <div class="editor-lang">JavaScript</div>
+                <div class="editor-actions">
+                  <button class="btn btn-sm btn-outline" onclick="copyCode()">Copy</button>
+                  <button class="btn btn-sm btn-primary" onclick="runPlayground()">▶ Run</button>
+                </div>
+              </div>
+              <div class="editor-body" id="codeEditor"><span class="kw">import</span> VectorVault <span class="kw">from</span> <span class="str">'@vectorvault/sdk'</span>;
+
+<span class="kw">const</span> <span class="obj">client</span> = <span class="kw">new</span> <span class="fn">VectorVault</span>({
+  apiKey: <span class="str">'vv_live_sk_...'</span>,
+  region: <span class="str">'us-east-1'</span>
+});
+
+<span class="cm">// Query your vector store</span>
+<span class="kw">const</span> <span class="obj">results</span> = <span class="kw">await</span> client.<span class="fn">query</span>({
+  index: <span class="str">'docs-v3'</span>,
+  query: <span class="str">"Explain RAG architecture"</span>,
+  top_k: <span class="num">5</span>,
+  include_metadata: <span class="kw">true</span>,
+  rerank: <span class="kw">true</span>
+});
+
+console.<span class="fn">log</span>(results.<span class="obj">matches</span>);</div>
+            </div>
+            <div class="response-panel">
+              <div class="response-header">
+                <span style="font-size:14px;font-weight:600;">Response</span>
+                <span class="status-ok" id="apiStatus">200 OK · 18ms</span>
+              </div>
+              <div class="response-body" id="apiResponse">{
+  "index": "docs-v3",
+  "query": "Explain RAG architecture",
+  "latency_ms": 18,
+  "matches": [
+    {
+      "id": "chunk_a7f2d",
+      "score": 0.9847,
+      "metadata": {
+        "source": "rag-guide.pdf",
+        "page": 3,
+        "section": "Architecture"
+      },
+      "text": "Retrieval-Augmented Generation (RAG) combines..."
+    },
+    {
+      "id": "chunk_b3c91",
+      "score": 0.9612,
+      "metadata": {
+        "source": "ai-handbook.md",
+        "section": "RAG Patterns"
+      },
+      "text": "The RAG pipeline consists of an indexing phase..."
+    }
+  ],
+  "total": 5,
+  "request_id": "req_9f3ab21c"
+}</div>
+            </div>
+          </div>
+          <div style="margin-top:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;">
+            <div style="font-size:14px;font-weight:600;margin-bottom:1rem;">Quick snippets</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="loadSnippet('upsert')">Upsert vectors</button>
+              <button class="btn btn-outline btn-sm" onclick="loadSnippet('delete')">Delete index</button>
+              <button class="btn btn-outline btn-sm" onclick="loadSnippet('embed')">Generate embeddings</button>
+              <button class="btn btn-outline btn-sm" onclick="loadSnippet('stats')">Index stats</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS TAB -->
+        <div class="dash-tab" id="tab-analytics" style="display:none">
+          <div style="margin-bottom:1.25rem;">
+            <h2 style="font-family:var(--display);font-size:1.4rem;font-weight:800;">Analytics</h2>
+            <p style="font-size:13px;color:var(--text3);margin-top:4px;">Performance metrics for the last 30 days</p>
+          </div>
+          <div class="analytics-grid">
+            <div class="stat-card">
+              <div class="stat-top"><div class="stat-icon" style="background:rgba(124,92,255,0.15);">📊</div><span class="stat-badge up">↑ 18.2%</span></div>
+              <div class="stat-val">2.4M</div>
+              <div class="stat-label">API Calls</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><div class="stat-icon" style="background:rgba(0,229,255,0.1);">⏱️</div><span class="stat-badge up">↓ 3ms</span></div>
+              <div class="stat-val">18ms</div>
+              <div class="stat-label">Avg Latency</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><div class="stat-icon" style="background:rgba(16,217,160,0.1);">✅</div><span class="stat-badge up">↑ 0.1%</span></div>
+              <div class="stat-val">99.98%</div>
+              <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><div class="stat-icon" style="background:rgba(245,158,11,0.1);">💰</div><span class="stat-badge down">↑ 12%</span></div>
+              <div class="stat-val">$42.30</div>
+              <div class="stat-label">MTD Cost</div>
+            </div>
+          </div>
+          <div class="analytics-chart-grid">
+            <div class="chart-card">
+              <div class="chart-header"><div class="chart-title">Queries over time</div></div>
+              <div class="chart-area"><canvas id="analyticsLineChart"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><div class="chart-title">Latency distribution</div></div>
+              <div class="latency-bars">
+                <div class="latency-row">
+                  <div class="latency-label">P50</div>
+                  <div class="latency-bar-wrap"><div class="latency-bar-fill" style="width:30%;background:var(--success)"></div></div>
+                  <div class="latency-val">12ms</div>
+                </div>
+                <div class="latency-row">
+                  <div class="latency-label">P75</div>
+                  <div class="latency-bar-wrap"><div class="latency-bar-fill" style="width:45%;background:var(--success)"></div></div>
+                  <div class="latency-val">18ms</div>
+                </div>
+                <div class="latency-row">
+                  <div class="latency-label">P90</div>
+                  <div class="latency-bar-wrap"><div class="latency-bar-fill" style="width:65%;background:var(--warning)"></div></div>
+                  <div class="latency-val">26ms</div>
+                </div>
+                <div class="latency-row">
+                  <div class="latency-label">P95</div>
+                  <div class="latency-bar-wrap"><div class="latency-bar-fill" style="width:80%;background:var(--warning)"></div></div>
+                  <div class="latency-val">32ms</div>
+                </div>
+                <div class="latency-row">
+                  <div class="latency-label">P99</div>
+                  <div class="latency-bar-wrap"><div class="latency-bar-fill" style="width:100%;background:var(--danger)"></div></div>
+                  <div class="latency-val">45ms</div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><div class="chart-title">Queries by dataset</div></div>
+              <div class="chart-area"><canvas id="datasetBarChart"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><div class="chart-title">Storage usage</div></div>
+              <div style="padding-top:10px;">
+                <div class="usage-bar-row">
+                  <div class="ub-label"><span>docs-v3</span><span>1.2 GB</span></div>
+                  <div class="ub-bar"><div class="ub-fill" style="width:62%"></div></div>
+                </div>
+                <div class="usage-bar-row">
+                  <div class="ub-label"><span>products-catalog</span><span>0.9 GB</span></div>
+                  <div class="ub-bar"><div class="ub-fill" style="width:46%"></div></div>
+                </div>
+                <div class="usage-bar-row">
+                  <div class="ub-label"><span>support-faq</span><span>0.6 GB</span></div>
+                  <div class="ub-bar"><div class="ub-fill" style="width:31%"></div></div>
+                </div>
+                <div class="usage-bar-row">
+                  <div class="ub-label"><span>blog-posts</span><span>0.3 GB</span></div>
+                  <div class="ub-bar"><div class="ub-fill" style="width:15%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div class="dash-tab" id="tab-settings" style="display:none">
+          <div style="margin-bottom:1.25rem;">
+            <h2 style="font-family:var(--display);font-size:1.4rem;font-weight:800;">Settings</h2>
+          </div>
+          <div class="settings-layout">
+            <div class="settings-nav">
+              <div class="settings-nav-item active" onclick="switchSettings(this,'profile')">👤 Profile</div>
+              <div class="settings-nav-item" onclick="switchSettings(this,'apikeys')">🔑 API Keys</div>
+              <div class="settings-nav-item" onclick="switchSettings(this,'billing')">💳 Billing</div>
+              <div class="settings-nav-item" onclick="switchSettings(this,'prefs')">⚙️ Preferences</div>
+            </div>
+            <div>
+              <div class="settings-panel" id="settings-profile">
+                <div class="settings-section">
+                  <h3>Profile Information</h3>
+                  <div class="form-row">
+                    <div class="form-group"><label class="form-label">First name</label><input class="form-input" value="Jane"></div>
+                    <div class="form-group"><label class="form-label">Last name</label><input class="form-input" value="Doe"></div>
+                  </div>
+                  <div class="form-group"><label class="form-label">Email</label><input class="form-input" value="jane@company.com"></div>
+                  <div class="form-group"><label class="form-label">Company</label><input class="form-input" placeholder="Acme Corp"></div>
+                  <button class="btn btn-primary btn-sm" onclick="toast('Profile saved!','success')">Save changes</button>
+                </div>
+              </div>
+              <div class="settings-panel" id="settings-apikeys" style="display:none">
+                <div class="settings-section">
+                  <h3>API Keys</h3>
+                  <div id="apiKeysList"></div>
+                  <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="openApiKeyModal()">+ Generate new key</button>
+                </div>
+              </div>
+              <div class="settings-panel" id="settings-billing" style="display:none">
+                <div class="settings-section">
+                  <h3>Current Plan</h3>
+                  <div class="billing-plan">
+                    <div><div class="billing-plan-name">Pro Plan</div><div class="billing-plan-price">$49 / month · renews May 1, 2025</div></div>
+                    <button class="btn btn-outline btn-sm">Manage</button>
+                  </div>
+                  <div style="margin-bottom:1rem;"><strong style="font-size:14px;">Usage this month</strong></div>
+                  <div class="usage-bar-row"><div class="ub-label"><span>Queries</span><span>2.4M / 5M</span></div><div class="ub-bar"><div class="ub-fill" style="width:48%"></div></div></div>
+                  <div class="usage-bar-row"><div class="ub-label"><span>Storage</span><span>4.2 / 50 GB</span></div><div class="ub-bar"><div class="ub-fill" style="width:8%"></div></div></div>
+                  <div class="usage-bar-row"><div class="ub-label"><span>Vectors</span><span>847M / 10B</span></div><div class="ub-bar"><div class="ub-fill" style="width:8.5%"></div></div></div>
+                </div>
+              </div>
+              <div class="settings-panel" id="settings-prefs" style="display:none">
+                <div class="settings-section">
+                  <h3>Preferences</h3>
+                  <div class="pref-row"><div class="pref-info"><h4>Email notifications</h4><p>Receive alerts for job completions and errors</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+                  <div class="pref-row"><div class="pref-info"><h4>Usage alerts</h4><p>Alert when usage exceeds 80% of quota</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+                  <div class="pref-row"><div class="pref-info"><h4>Beta features</h4><p>Access experimental features before release</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+                  <div class="pref-row"><div class="pref-info"><h4>Analytics tracking</h4><p>Help us improve by sharing anonymous usage</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end dash-content -->
+    </div><!-- end main-content -->
+  </div><!-- end dashboard -->
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
